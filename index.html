@@ -646,9 +646,10 @@
       return true;
     };
     document.querySelectorAll('.price-cuvee-link').forEach(link => link.addEventListener('click', event => {
+      // Only intercept links to collapsible cuvées; other anchors and mailto links retain native behavior.
+      if (!link.hash || !revealProduct(link.hash)) return;
       event.preventDefault();
       history.pushState(null, '', link.hash);
-      revealProduct(link.hash);
     }));
     window.addEventListener('hashchange', () => revealProduct(location.hash));
     window.addEventListener('popstate', () => revealProduct(location.hash));
